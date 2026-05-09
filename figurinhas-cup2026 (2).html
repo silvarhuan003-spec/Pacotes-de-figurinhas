@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="description" content="Pack completo de figurinhas em PDF para completar seu álbum da Copa do Mundo 2026. Todas as 48 seleções. Download instantâneo por apenas R$17,99.">
+<meta name="theme-color" content="#0a0f1e">
+<title>Pack PDF 2026 - Figurinhas Completas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #f5c518;
+    --gold2: #e8a900;
+    --bg: #06090f;
+    --bg2: #0d1220;
+    --text: #f0f4ff;
+    --muted: #7a8aaa;
+    --green: #00e676;
+    --red: #ff1744;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: .4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    background: rgba(6,9,15,.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(245,197,24,.12);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .nav-logo span { color: var(--text); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 9px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--gold2); transform: scale(1.04); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,197,24,.15) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 100%, rgba(0,100,255,.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255,50,50,.06) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  .hero > * { position: relative; z-index: 1; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,197,24,.1);
+    border: 1px solid rgba(245,197,24,.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeDown .6s ease both;
+  }
+  .badge::before { content: '⚽'; font-size: 14px; }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 14vw, 120px);
+    line-height: .92;
+    letter-spacing: 2px;
+    animation: fadeUp .7s .1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--muted);
+    margin: 18px 0 36px;
+    font-weight: 500;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-sub strong { color: var(--text); }
+
+  /* ── FLAGS MARQUEE ── */
+  .marquee-wrap {
+    width: 100%;
+    overflow: hidden;
+    margin: 40px 0;
+    padding: 12px 0;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+  }
+
+  .marquee-track.row1 { animation: scroll-left 35s linear infinite; }
+  .marquee-track.row2 { animation: scroll-right 40s linear infinite; margin-top: 10px; }
+
+  .flag-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 8px;
+    padding: 8px 14px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: border-color .2s;
+  }
+  .flag-chip:hover { border-color: rgba(245,197,24,.4); color: var(--text); }
+
+  .flag-chip img {
+    width: 28px;
+    height: 20px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+  }
+
+  /* ── CARD DE OFERTA ── */
+  .offer-section {
+    display: flex;
+    justify-content: center;
+    padding: 20px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .offer-card {
+    background: linear-gradient(145deg, #111827, #0d1220);
+    border: 1px solid rgba(245,197,24,.2);
+    border-radius: 20px;
+    padding: 40px 36px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(245,197,24,.07), 0 24px 60px rgba(0,0,0,.5);
+    animation: fadeUp .8s .4s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .offer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .offer-card img {
+    width: 100%;
+    max-width: 260px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.6);
+  }
+
+  .offer-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .offer-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .offer-tag {
+    display: inline-block;
+    background: rgba(0,230,118,.1);
+    border: 1px solid rgba(0,230,118,.25);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .feature {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .feature span { font-size: 16px; }
+
+  .price-block { margin-bottom: 24px; }
+
+  .price-old {
+    font-size: 16px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 2px;
+  }
+
+  .price-new {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 62px;
+    line-height: 1;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .price-new small {
+    font-size: 26px;
+    vertical-align: super;
+  }
+
+  .price-discount {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-top: 4px;
+    letter-spacing: .5px;
+  }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px;
+    border-radius: 12px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 6px 30px rgba(245,197,24,.3);
+    animation: pulse 2.5s ease infinite;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(245,197,24,.5); }
+
+  .secure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .secure span::before { margin-right: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,.06);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes scroll-right {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 30px rgba(245,197,24,.3); }
+    50%       { box-shadow: 0 6px 40px rgba(245,197,24,.6); }
+  }
+
+  @media (max-width: 480px) {
+    .offer-card { padding: 28px 20px; }
+    .features { grid-template-columns: 1fr 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PACK<span>PDF</span></div>
+  <a href="https://paylume.fans/c/pdf-das-figurinhas" class="nav-cta">Comprar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="badge">Edição 2026</div>
+  <h1>Figurinhas<em>Completas</em></h1>
+  <p class="hero-sub"><strong>48 seleções</strong> • Download imediato</p>
+
+  <!-- FLAGS MARQUEE ROW 1 -->
+  <div class="marquee-wrap">
+    <div class="marquee-track row1" id="row1"></div>
+  </div>
+  <!-- FLAGS MARQUEE ROW 2 -->
+  <div class="marquee-wrap">
+    <div class="marquee-track row2" id="row2"></div>
+  </div>
+</section>
+
+<!-- OFFER CARD -->
+<section class="offer-section">
+  <div class="offer-card">
+    <img src="https://figurinhaspdfcup2026.vercel.app/images/album-cover.jpeg" alt="Pack PDF Copa 2026">
+    <div class="offer-title">Pack PDF Completo</div>
+    <div class="offer-sub">Todas as seleções da Copa 2026</div>
+    <div class="offer-tag">✓ Disponível agora</div>
+
+    <div class="features">
+      <div class="feature"><span>⚡</span>Download instantâneo</div>
+      <div class="feature"><span>🖨️</span>Alta qualidade</div>
+      <div class="feature"><span>🌍</span>48 seleções</div>
+      <div class="feature"><span>🔄</span>Atualizações grátis</div>
+    </div>
+
+    <div class="price-block">
+      <div class="price-old">R$ 49,99</div>
+      <div class="price-new"><small>R$</small> 17,99</div>
+      <div class="price-discount">64% OFF</div>
+    </div>
+
+    <a href="https://paylume.fans/c/pdf-das-figurinhas" class="cta-btn">COMPRAR AGORA</a>
+
+    <div class="secure">
+      <span>🔒 Pagamento seguro</span>
+      <span>📦 Entrega imediata</span>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Pack PDF • Produto digital</footer>
+
+<script>
+  const flags = [
+    { code: 'us', name: 'Estados Unidos' },
+    { code: 'mx', name: 'México' },
+    { code: 'ca', name: 'Canadá' },
+    { code: 'br', name: 'Brasil' },
+    { code: 'ar', name: 'Argentina' },
+    { code: 'de', name: 'Alemanha' },
+    { code: 'fr', name: 'França' },
+    { code: 'es', name: 'Espanha' },
+    { code: 'gb-eng', name: 'Inglaterra' },
+    { code: 'pt', name: 'Portugal' },
+    { code: 'nl', name: 'Holanda' },
+    { code: 'be', name: 'Bélgica' },
+    { code: 'it', name: 'Itália' },
+    { code: 'hr', name: 'Croácia' },
+    { code: 'dk', name: 'Dinamarca' },
+    { code: 'ch', name: 'Suíça' },
+    { code: 'pl', name: 'Polônia' },
+    { code: 'rs', name: 'Sérvia' },
+    { code: 'at', name: 'Áustria' },
+    { code: 'ua', name: 'Ucrânia' },
+    { code: 'se', name: 'Suécia' },
+    { code: 'jp', name: 'Japão' },
+    { code: 'kr', name: 'Coreia do Sul' },
+    { code: 'au', name: 'Austrália' },
+  ];
+
+  const flags2 = [
+    { code: 'sa', name: 'Arábia Saudita' },
+    { code: 'ir', name: 'Irã' },
+    { code: 'qa', name: 'Catar' },
+    { code: 'ma', name: 'Marrocos' },
+    { code: 'sn', name: 'Senegal' },
+    { code: 'gh', name: 'Gana' },
+    { code: 'cm', name: 'Camarões' },
+    { code: 'ng', name: 'Nigéria' },
+    { code: 'uy', name: 'Uruguai' },
+    { code: 'co', name: 'Colômbia' },
+    { code: 'ec', name: 'Equador' },
+    { code: 'cl', name: 'Chile' },
+    { code: 'pe', name: 'Peru' },
+    { code: 'pa', name: 'Panamá' },
+    { code: 'cr', name: 'Costa Rica' },
+    { code: 'jm', name: 'Jamaica' },
+    { code: 'eg', name: 'Egito' },
+    { code: 'tn', name: 'Tunísia' },
+    { code: 'dz', name: 'Argélia' },
+    { code: 'za', name: 'África do Sul' },
+    { code: 'nz', name: 'Nova Zelândia' },
+    { code: 'cn', name: 'China' },
+    { code: 'id', name: 'Indonésia' },
+    { code: 'tr', name: 'Turquia' },
+  ];
+
+  function buildRow(el, list) {
+    const doubled = [...list, ...list]; // duplicate for seamless loop
+    doubled.forEach(({ code, name }) => {
+      const chip = document.createElement('div');
+      chip.className = 'flag-chip';
+      chip.innerHTML = `<img src="https://flagcdn.com/w160/${code}.png" alt="${name}" loading="lazy"><span>${name}</span>`;
+      el.appendChild(chip);
+    });
+  }
+
+  buildRow(document.getElementById('row1'), flags);
+  buildRow(document.getElementById('row2'), flags2);
+</script>
+</body>
+</html>
